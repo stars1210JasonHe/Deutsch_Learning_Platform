@@ -181,281 +181,26 @@
         </div>
       </div>
       
-      <!-- Conjugation Tables (for verbs) -->
+      <!-- Conjugation Tables (for verbs) - Dynamic Display -->
       <div v-if="result.tables && (result.pos === 'verb' || result.upos === 'VERB')" class="space-y-4">
         <h3 class="font-semibold text-gray-700">Conjugation</h3>
         
-        <!-- Primary Tenses Grid -->
+        <!-- Dynamic Tenses Grid -->
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Präsens -->
-          <div v-if="result.tables.praesens" class="border rounded-lg p-4 bg-blue-50 border-blue-200">
-            <h4 class="font-medium text-blue-800 mb-3">Präsens (Present)</h4>
+          <div 
+            v-for="(forms, tenseName) in result.tables" 
+            :key="tenseName"
+            :class="getTenseStyle(tenseName)"
+            class="border rounded-lg p-4"
+          >
+            <h4 :class="getTenseHeaderClass(tenseName)" class="font-medium mb-3">
+              {{ getTenseDisplayName(tenseName) }}
+            </h4>
             <div class="space-y-2 text-sm">
-              <div v-if="result.tables.praesens.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.ich }}</span>
-              </div>
-              <div v-if="result.tables.praesens.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.du }}</span>
-              </div>
-              <div v-if="result.tables.praesens.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.praesens.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.wir }}</span>
-              </div>
-              <div v-if="result.tables.praesens.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.ihr }}</span>
-              </div>
-              <div v-if="result.tables.praesens.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-blue-900">{{ result.tables.praesens.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Präteritum -->
-          <div v-if="result.tables.praeteritum" class="border rounded-lg p-4 bg-green-50 border-green-200">
-            <h4 class="font-medium text-green-800 mb-3">Präteritum (Simple Past)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.praeteritum.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.ich }}</span>
-              </div>
-              <div v-if="result.tables.praeteritum.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.du }}</span>
-              </div>
-              <div v-if="result.tables.praeteritum.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.praeteritum.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.wir }}</span>
-              </div>
-              <div v-if="result.tables.praeteritum.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.ihr }}</span>
-              </div>
-              <div v-if="result.tables.praeteritum.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-green-900">{{ result.tables.praeteritum.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Perfekt -->
-          <div v-if="result.tables.perfekt" class="border rounded-lg p-4 bg-purple-50 border-purple-200">
-            <h4 class="font-medium text-purple-800 mb-3">Perfekt (Present Perfect)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.perfekt.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.ich }}</span>
-              </div>
-              <div v-if="result.tables.perfekt.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.du }}</span>
-              </div>
-              <div v-if="result.tables.perfekt.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.perfekt.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.wir }}</span>
-              </div>
-              <div v-if="result.tables.perfekt.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.ihr }}</span>
-              </div>
-              <div v-if="result.tables.perfekt.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-purple-900">{{ result.tables.perfekt.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plusquamperfekt -->
-          <div v-if="result.tables.plusquamperfekt" class="border rounded-lg p-4 bg-orange-50 border-orange-200">
-            <h4 class="font-medium text-orange-800 mb-3">Plusquamperfekt (Past Perfect)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.plusquamperfekt.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.ich }}</span>
-              </div>
-              <div v-if="result.tables.plusquamperfekt.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.du }}</span>
-              </div>
-              <div v-if="result.tables.plusquamperfekt.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.plusquamperfekt.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.wir }}</span>
-              </div>
-              <div v-if="result.tables.plusquamperfekt.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.ihr }}</span>
-              </div>
-              <div v-if="result.tables.plusquamperfekt.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-orange-900">{{ result.tables.plusquamperfekt.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Futur I -->
-          <div v-if="result.tables.futur_i" class="border rounded-lg p-4 bg-indigo-50 border-indigo-200">
-            <h4 class="font-medium text-indigo-800 mb-3">Futur I (Future I)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.futur_i.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.ich }}</span>
-              </div>
-              <div v-if="result.tables.futur_i.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.du }}</span>
-              </div>
-              <div v-if="result.tables.futur_i.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.futur_i.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.wir }}</span>
-              </div>
-              <div v-if="result.tables.futur_i.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.ihr }}</span>
-              </div>
-              <div v-if="result.tables.futur_i.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-indigo-900">{{ result.tables.futur_i.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Futur II -->
-          <div v-if="result.tables.futur_ii" class="border rounded-lg p-4 bg-pink-50 border-pink-200">
-            <h4 class="font-medium text-pink-800 mb-3">Futur II (Future II)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.futur_ii.ich" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ich</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.ich }}</span>
-              </div>
-              <div v-if="result.tables.futur_ii.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.du }}</span>
-              </div>
-              <div v-if="result.tables.futur_ii.er_sie_es" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.er_sie_es }}</span>
-              </div>
-              <div v-if="result.tables.futur_ii.wir" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">wir</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.wir }}</span>
-              </div>
-              <div v-if="result.tables.futur_ii.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.ihr }}</span>
-              </div>
-              <div v-if="result.tables.futur_ii.sie_Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                <span class="font-medium text-pink-900">{{ result.tables.futur_ii.sie_Sie }}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Imperativ (Commands) - moved to main grid with red styling -->
-          <div v-if="result.tables && result.tables.imperativ" class="border rounded-lg p-4 bg-red-50 border-red-200">
-            <h4 class="font-medium text-red-800 mb-3">Imperativ (Commands)</h4>
-            <div class="space-y-2 text-sm">
-              <div v-if="result.tables.imperativ.du" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">du</span>
-                <span class="font-medium text-red-900">{{ result.tables.imperativ.du }}</span>
-              </div>
-              <div v-if="result.tables.imperativ.ihr" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">ihr</span>
-                <span class="font-medium text-red-900">{{ result.tables.imperativ.ihr }}</span>
-              </div>
-              <div v-if="result.tables.imperativ.Sie" class="flex justify-between">
-                <span class="text-gray-600 w-20 font-medium">Sie</span>
-                <span class="font-medium text-red-900">{{ result.tables.imperativ.Sie }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subjunctive Forms (if available) -->
-        <div v-if="result.tables.konjunktiv_i || result.tables.konjunktiv_ii" class="space-y-4">
-          <h4 class="font-medium text-gray-700 mt-6 mb-3">Subjunctive Forms</h4>
-          <div class="grid md:grid-cols-2 gap-4">
-            <!-- Konjunktiv I -->
-            <div v-if="result.tables.konjunktiv_i" class="border rounded-lg p-4 bg-red-50 border-red-200">
-              <h5 class="font-medium text-red-800 mb-3">Konjunktiv I (Subjunctive I)</h5>
-              <div class="space-y-2 text-sm">
-                <div v-if="result.tables.konjunktiv_i.ich" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">ich</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.ich }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_i.du" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">du</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.du }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_i.er_sie_es" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.er_sie_es }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_i.wir" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">wir</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.wir }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_i.ihr" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">ihr</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.ihr }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_i.sie_Sie" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                  <span class="font-medium text-red-900">{{ result.tables.konjunktiv_i.sie_Sie }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Konjunktiv II -->
-            <div v-if="result.tables.konjunktiv_ii" class="border rounded-lg p-4 bg-yellow-50 border-yellow-200">
-              <h5 class="font-medium text-yellow-800 mb-3">Konjunktiv II (Subjunctive II)</h5>
-              <div class="space-y-2 text-sm">
-                <div v-if="result.tables.konjunktiv_ii.ich" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">ich</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.ich }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_ii.du" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">du</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.du }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_ii.er_sie_es" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">er/sie/es</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.er_sie_es }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_ii.wir" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">wir</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.wir }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_ii.ihr" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">ihr</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.ihr }}</span>
-                </div>
-                <div v-if="result.tables.konjunktiv_ii.sie_Sie" class="flex justify-between">
-                  <span class="text-gray-600 w-20 font-medium">sie/Sie</span>
-                  <span class="font-medium text-yellow-900">{{ result.tables.konjunktiv_ii.sie_Sie }}</span>
-                </div>
+              <!-- Regular persons (ich, du, er_sie_es, wir, ihr, sie_Sie) -->
+              <div v-for="person in getPersonsForTense(tenseName, forms)" :key="person" class="flex justify-between">
+                <span class="text-gray-600 w-24 font-medium">{{ getPersonDisplayName(person) }}</span>
+                <span :class="getTenseTextClass(tenseName)" class="font-medium">{{ forms[person] }}</span>
               </div>
             </div>
           </div>
@@ -547,6 +292,112 @@ const getArticleClass = (article: string) => {
   if (a === 'die') return 'bg-pink-100 text-pink-800'
   if (a === 'das') return 'bg-gray-100 text-gray-800'
   return 'bg-purple-100 text-purple-800'
+}
+
+// Dynamic tense display helpers
+const getTenseDisplayName = (tenseName: string): string => {
+  const tenseNames: { [key: string]: string } = {
+    'praesens': 'Präsens (Present)',
+    'präsens': 'Präsens (Present)',
+    'praeteritum': 'Präteritum (Simple Past)',
+    'präteritum': 'Präteritum (Simple Past)',
+    'perfekt': 'Perfekt (Present Perfect)',
+    'plusquamperfekt': 'Plusquamperfekt (Past Perfect)',
+    'futur_i': 'Futur I (Future I)',
+    'futur1': 'Futur I (Future I)',
+    'futur_ii': 'Futur II (Future II)',
+    'futur2': 'Futur II (Future II)',
+    'imperativ': 'Imperativ (Commands)',
+    'konjunktiv_i': 'Konjunktiv I (Subjunctive I)',
+    'konjunktiv_ii': 'Konjunktiv II (Subjunctive II)'
+  }
+  return tenseNames[tenseName] || tenseName.charAt(0).toUpperCase() + tenseName.slice(1)
+}
+
+const getTenseStyle = (tenseName: string): string => {
+  const styles: { [key: string]: string } = {
+    'praesens': 'bg-blue-50 border-blue-200',
+    'präsens': 'bg-blue-50 border-blue-200',
+    'praeteritum': 'bg-green-50 border-green-200',
+    'präteritum': 'bg-green-50 border-green-200',
+    'perfekt': 'bg-purple-50 border-purple-200',
+    'plusquamperfekt': 'bg-orange-50 border-orange-200',
+    'futur_i': 'bg-indigo-50 border-indigo-200',
+    'futur1': 'bg-indigo-50 border-indigo-200',
+    'futur_ii': 'bg-pink-50 border-pink-200',
+    'futur2': 'bg-pink-50 border-pink-200',
+    'imperativ': 'bg-red-50 border-red-200',
+    'konjunktiv_i': 'bg-amber-50 border-amber-200',
+    'konjunktiv_ii': 'bg-yellow-50 border-yellow-200'
+  }
+  return styles[tenseName] || 'bg-gray-50 border-gray-200'
+}
+
+const getTenseHeaderClass = (tenseName: string): string => {
+  const classes: { [key: string]: string } = {
+    'praesens': 'text-blue-800',
+    'präsens': 'text-blue-800',
+    'praeteritum': 'text-green-800',
+    'präteritum': 'text-green-800',
+    'perfekt': 'text-purple-800',
+    'plusquamperfekt': 'text-orange-800',
+    'futur_i': 'text-indigo-800',
+    'futur1': 'text-indigo-800',
+    'futur_ii': 'text-pink-800',
+    'futur2': 'text-pink-800',
+    'imperativ': 'text-red-800',
+    'konjunktiv_i': 'text-amber-800',
+    'konjunktiv_ii': 'text-yellow-800'
+  }
+  return classes[tenseName] || 'text-gray-800'
+}
+
+const getTenseTextClass = (tenseName: string): string => {
+  const classes: { [key: string]: string } = {
+    'praesens': 'text-blue-900',
+    'präsens': 'text-blue-900',
+    'praeteritum': 'text-green-900',
+    'präteritum': 'text-green-900',
+    'perfekt': 'text-purple-900',
+    'plusquamperfekt': 'text-orange-900',
+    'futur_i': 'text-indigo-900',
+    'futur1': 'text-indigo-900',
+    'futur_ii': 'text-pink-900',
+    'futur2': 'text-pink-900',
+    'imperativ': 'text-red-900',
+    'konjunktiv_i': 'text-amber-900',
+    'konjunktiv_ii': 'text-yellow-900'
+  }
+  return classes[tenseName] || 'text-gray-900'
+}
+
+const getPersonsForTense = (tenseName: string, forms: any): string[] => {
+  if (!forms || typeof forms !== 'object') return []
+  
+  // Define order for regular persons (imperative has different persons)
+  const regularPersons = ['ich', 'du', 'er_sie_es', 'wir', 'ihr', 'sie_Sie']
+  const imperativPersons = ['du', 'ihr', 'Sie']
+  
+  const availablePersons = Object.keys(forms).filter(person => forms[person])
+  
+  if (tenseName === 'imperativ') {
+    return imperativPersons.filter(person => availablePersons.includes(person))
+  } else {
+    return regularPersons.filter(person => availablePersons.includes(person))
+  }
+}
+
+const getPersonDisplayName = (person: string): string => {
+  const personNames: { [key: string]: string } = {
+    'ich': 'ich',
+    'du': 'du',
+    'er_sie_es': 'er/sie/es',
+    'wir': 'wir',
+    'ihr': 'ihr',
+    'sie_Sie': 'sie/Sie',
+    'Sie': 'Sie'
+  }
+  return personNames[person] || person
 }
 
 interface WordAnalysis {
