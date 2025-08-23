@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
+from app.core.security_middleware import SecurityHeadersMiddleware, RateLimitMiddleware
 from app.db.session import engine
 from app.db.base import Base
 from app.api import auth, words, translate, history, exam, srs, favorites, audio, chat, images
@@ -19,14 +20,27 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# Configure CORS
+# Configure CORS with specific, secure settings
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_hosts,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
+    allow_headers=[
+        "accept",
+        "accept-language", 
+        "content-type",
+        "authorization",
+        "x-requested-with",
+        "x-csrf-token"
+    ],
+    expose_headers=["x-csrf-token"],
+    max_age=600,  # Cache preflight requests for 10 minutes
 )
+
+# Add security middleware
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RateLimitMiddleware, requests_per_minute=60)
 
 # Include routers
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
