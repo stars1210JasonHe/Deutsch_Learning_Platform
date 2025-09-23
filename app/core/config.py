@@ -1,4 +1,4 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Optional
 import os
 import secrets
@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # Separate OpenAI configuration for exam generation
     openai_exam_api_key: Optional[str] = None  # Direct OpenAI API key for exams
     openai_exam_base_url: Optional[str] = None  # For exam generation (defaults to direct OpenAI)
+
+    # Separate OpenAI configuration for embeddings (RAG)
+    openai_embed_api_key: Optional[str] = None  # Direct OpenAI API key for embeddings
+    openai_embed_base_url: Optional[str] = None  # For embeddings (defaults to direct OpenAI)
     
     # Database
     database_url: str = "sqlite:///./data/app.db"
@@ -45,10 +49,16 @@ class Settings(BaseSettings):
     # Deployment Configuration
     debug: bool = False
     https_only: bool = False  # Set to True for production HTTPS deployments
+
+    # RAG Configuration
+    rag_enabled: bool = False
+    rag_embed_model: str = "text-embedding-3-large"
+    rag_vector_path: str = "../rag_store"
+    rag_top_k: int = 4
+    rag_score_threshold: float = 0.65
+    rag_refresh_token: Optional[str] = None
     
-    class Config:
-        env_file = ".env"
-        extra = "ignore"  # Allow extra fields in .env file
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 # Initialize settings

@@ -26,8 +26,13 @@ dependencies = [
     "annotated-types",
     "email-validator>=2.2.0",
     "requests>=2.32.4",
-    "pypdf2>=3.0.1",
+    "pypdf>=3.0.1",
     "pywin32>=311",
+    "python-docx>=0.8.11",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.1.0",
+    "pymupdf>=1.26.4",
+    "aiohttp>=3.8.0",
 ]
 
 [project.optional-dependencies]
@@ -57,3 +62,5 @@ profile = "black"
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+

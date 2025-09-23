@@ -12,6 +12,7 @@ const ExamTake = () => import('@/views/ExamTake.vue')
 const SRSReview = () => import('@/views/SRSReview.vue')
 const Dashboard = () => import('@/views/Dashboard.vue')
 const Favorites = () => import('@/views/Favorites.vue')
+const RagExplorer = () => import('@/views/RagExplorer.vue')
 
 const router = createRouter({
   history: createWebHistory(),
@@ -80,6 +81,13 @@ const router = createRouter({
       name: 'Dashboard',
       component: Dashboard,
       meta: { requiresAuth: true }
+    },
+
+    {
+      path: '/rag',
+      name: 'RagExplorer',
+      component: RagExplorer,
+      meta: { requiresAuth: true }
     }
   ]
 })
@@ -98,3 +106,6 @@ router.beforeEach((to, from, next) => {
 })
 
 export default router
+
+
+

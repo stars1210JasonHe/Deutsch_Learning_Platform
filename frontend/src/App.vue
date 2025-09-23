@@ -50,6 +50,9 @@
               <RouterLink to="/history" class="nav-link">
                 📚 History
               </RouterLink>
+              <RouterLink to="/rag" class="nav-link">
+                📖 Knowledge Library
+              </RouterLink>
             </div>
 
             <!-- Auth Buttons -->
@@ -92,6 +95,7 @@
         <RouterLink to="/srs" class="nav-link">🧠</RouterLink>
         <RouterLink to="/dashboard" class="nav-link">📊</RouterLink>
         <RouterLink to="/history" class="nav-link">📚</RouterLink>
+        <RouterLink to="/rag" class="nav-link">📖</RouterLink>
       </div>
     </div>
     

@@ -2,7 +2,7 @@ import asyncio
 import json
 import logging
 import re
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List, Sequence
 from openai import AsyncOpenAI
 from app.core.config import settings
 
@@ -68,6 +68,49 @@ class OpenAIService:
         self.translation_model = settings.openai_translation_model or settings.openai_model
         self.exam_model = settings.openai_exam_model or settings.openai_model
         self.image_model = settings.openai_image_model or "dall-e-2"  # Default to DALL-E 2 for images
+
+    async def embed_texts(self, texts: Sequence[str], model: Optional[str] = None, batch_size: int = 32) -> List[List[float]]:
+        """Create embeddings for a batch of texts using the configured OpenAI client."""
+        if not self.client:
+            raise RuntimeError("OpenAI API key not set; embeddings are unavailable")
+        if not texts:
+            return []
+
+        embed_model = model or settings.rag_embed_model
+        results: List[List[float]] = []
+        total = len(texts)
+        start = 0
+
+        # Create a separate client for embeddings using direct OpenAI API
+        embed_client = None
+        if settings.openai_embed_api_key and settings.openai_embed_base_url:
+            from openai import AsyncOpenAI
+            embed_client = AsyncOpenAI(
+                api_key=settings.openai_embed_api_key,
+                base_url=settings.openai_embed_base_url
+            )
+        else:
+            # Fallback to main client
+            embed_client = self.client
+
+        while start < total:
+            chunk = texts[start:start + batch_size]
+            try:
+                response = await embed_client.embeddings.create(
+                    model=embed_model,
+                    input=chunk
+                )
+
+                # Standard OpenAI response format
+                for item in response.data:
+                    results.append(item.embedding)
+
+            except Exception as e:
+                logging.error(f"Embedding API error for batch {start//batch_size + 1}: {e}")
+                raise RuntimeError(f"Failed to generate embeddings for batch {start//batch_size + 1}: {str(e)}")
+
+            start += batch_size
+        return results
 
     def _parse_json_safely(self, content: str, word: str = "") -> Dict[str, Any]:
         """
@@ -1110,3 +1153,98 @@ Return JSON:
         except Exception as e:
             logging.error(f"OpenAI image generation error: {str(e)}")
             raise
+
+    async def analyze_image_for_text(self, image_data: bytes, prompt: str = None) -> str:
+        """
+        Use OpenAI Vision to extract text from images (for OCR of PDF pages).
+
+        Args:
+            image_data: Raw image bytes
+            prompt: Optional custom prompt for text extraction
+
+        Returns:
+            Extracted text content
+        """
+        if not self.client:
+            raise RuntimeError("OpenAI client not initialized")
+
+        try:
+            import base64
+
+            # Encode image to base64
+            image_base64 = base64.b64encode(image_data).decode('utf-8')
+
+            # Default prompt for OCR
+            if not prompt:
+                prompt = """Extract all German text from this image. This appears to be from a German language learning textbook or workbook.
+
+Please:
+1. Extract ALL visible text accurately, preserving the original German spelling and formatting
+2. Maintain paragraph structure and line breaks where appropriate
+3. Include page numbers, headers, exercise numbers if visible
+4. Preserve any special formatting like bold, italics (indicate with **bold** or *italic*)
+5. If there are multiple columns, separate them clearly
+6. Include any German vocabulary words, grammar explanations, or exercise content
+
+Focus on accuracy of German text extraction. Return only the extracted text, no commentary."""
+
+            # Use GPT-4 Vision for text extraction
+            response = await self.client.chat.completions.create(
+                model="gpt-4o",  # Use GPT-4 with vision
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": prompt
+                            },
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": f"data:image/jpeg;base64,{image_base64}",
+                                    "detail": "high"  # High detail for text extraction
+                                }
+                            }
+                        ]
+                    }
+                ],
+                max_tokens=4000,
+                temperature=0.1  # Low temperature for accuracy
+            )
+
+            if not response.choices or not response.choices[0].message.content:
+                return ""
+
+            extracted_text = response.choices[0].message.content.strip()
+            logging.info(f"Extracted {len(extracted_text)} characters from image")
+
+            return extracted_text
+
+        except Exception as e:
+            logging.error(f"OpenAI vision text extraction error: {str(e)}")
+            raise RuntimeError(f"Failed to extract text from image: {str(e)}")
+
+    async def analyze_pdf_page_image(self, image_data: bytes, page_number: int) -> str:
+        """
+        Specialized method for extracting text from PDF page images.
+
+        Args:
+            image_data: Raw image bytes of PDF page
+            page_number: Page number for context
+
+        Returns:
+            Extracted text content
+        """
+        prompt = f"""This is page {page_number} from a German language learning PDF. Extract all German text content accurately.
+
+Focus on:
+- German vocabulary and definitions
+- Grammar explanations and rules
+- Exercise instructions and content
+- Example sentences and dialogues
+- Any headers, footers, or page elements with text
+
+Preserve the structure and formatting. Return only the extracted German text."""
+
+        return await self.analyze_image_for_text(image_data, prompt)

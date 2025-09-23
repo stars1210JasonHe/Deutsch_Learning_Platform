@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 
@@ -13,8 +13,7 @@ class WordForm(WordFormBase):
     id: int
     lemma_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class TranslationBase(BaseModel):
@@ -27,8 +26,7 @@ class Translation(TranslationBase):
     id: int
     lemma_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ExampleBase(BaseModel):
@@ -42,8 +40,7 @@ class Example(ExampleBase):
     id: int
     lemma_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class WordLemmaBase(BaseModel):
@@ -62,8 +59,7 @@ class WordLemma(WordLemmaBase):
     translations: List[Translation] = []
     examples: List[Example] = []
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class WordAnalysis(BaseModel):

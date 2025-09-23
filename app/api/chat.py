@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Optional, Literal, Annotated
-from pydantic import BaseModel, Field, validator, StringConstraints
+from pydantic import BaseModel, Field, StringConstraints, field_validator
 from fastapi import APIRouter, Depends, HTTPException
 from app.core.deps import get_current_active_user
 from app.services.openai_service import OpenAIService
@@ -31,7 +31,7 @@ class WordData(BaseModel):
     plural: Optional[Annotated[str, StringConstraints(max_length=64)]] = None
     verb_props: Optional[VerbProps] = None
 
-    @validator("translations_en", "translations_zh", pre=True)
+    @field_validator("translations_en", "translations_zh", mode="before")
     def ensure_list(cls, v):
         if v is None:
             return []
@@ -163,3 +163,5 @@ async def chat_about_word(
     except Exception as e:
         logger.exception("Internal error in /chat/word")
         raise HTTPException(status_code=500, detail="Internal server error during chat")
+
+
