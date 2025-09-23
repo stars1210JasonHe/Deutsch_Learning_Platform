@@ -1,14 +1,14 @@
-# Vibe Deutsch - AI-Powered German Learning Platform
+﻿# Vibe Deutsch - AI-Powered German Learning Platform
 
 A production-ready German learning platform with intelligent translation, multi-language support, interactive AI chat, and comprehensive vocabulary management.
 
-## �?Key Features
+## �?Key Features
 
 ### 🌐 Intelligent Translation System
 - **Multi-language Input** - English, Chinese, German word search
-- **German Typo Correction** - Smart correction for German typos (gehn �?gehen, triken �?trinken)
+- **German Typo Correction** - Smart correction for German typos (gehn �?gehen, triken �?trinken)
 - **Auto Language Detection** - Smart detection with ambiguity handling
-- **Translate Mode** - Auto-detect �?German �?Database search pipeline
+- **Translate Mode** - Auto-detect �?German �?Database search pipeline
 - **Context-Aware Results** - Grammatical analysis with conjugation tables
 
 ### 🤖 AI-Powered Learning
@@ -98,21 +98,21 @@ npm run dev
 ### Core Services Architecture
 
 ```
-┌─────────────────�?   ┌──────────────────────�?   ┌─────────────────�?
-�?  Vue Frontend  │───▶│   FastAPI Backend    │───▶│  OpenAI API     �?
-�?                �?   �?                     �?   �?                �?
-�?�?Word Search   �?   �?�?Translation API    �?   �?�?GPT-4o-mini   �?
-�?�?Chat Interface�?   �?�?Language Detection �?   �?�?DALL-E        �?
-�?�?Image Display �?   �?�?Vocabulary Service �?   �?�?Text Analysis �?
-└─────────────────�?   └──────────────────────�?   └─────────────────�?
-                                  �?
-                       ┌──────────▼──────────�?
-                       �?  SQLite Database   �?
-                       �?                    �?
-                       �?�?70K+ Word Lemmas  �?
-                       �?�?Translation Cache �?
-                       �?�?User Data & Auth  �?
-                       └─────────────────────�?
+┌─────────────────�?   ┌──────────────────────�?   ┌─────────────────�?
+�?  Vue Frontend  │───▶│   FastAPI Backend    │───▶│  OpenAI API     �?
+�?                �?   �?                     �?   �?                �?
+�?�?Word Search   �?   �?�?Translation API    �?   �?�?GPT-4o-mini   �?
+�?�?Chat Interface�?   �?�?Language Detection �?   �?�?DALL-E        �?
+�?�?Image Display �?   �?�?Vocabulary Service �?   �?�?Text Analysis �?
+└─────────────────�?   └──────────────────────�?   └─────────────────�?
+                                  �?
+                       ┌──────────▼──────────�?
+                       �?  SQLite Database   �?
+                       �?                    �?
+                       �?�?70K+ Word Lemmas  �?
+                       �?�?Translation Cache �?
+                       �?�?User Data & Auth  �?
+                       └─────────────────────�?
 ```
 
 ### Translation Pipeline
@@ -120,7 +120,7 @@ npm run dev
 1. **Language Detection** - AI identifies input language with confidence scoring
 2. **Ambiguity Handling** - Special cases like "hell" (German=bright vs English=underworld)
 3. **German Translation** - Multi-option translation with context
-4. **Database Search** - Exact match �?Inflected forms �?Fuzzy matching
+4. **Database Search** - Exact match �?Inflected forms �?Fuzzy matching
 5. **AI Enhancement** - Unknown words analyzed and cached
 
 ## 📁 Project Structure
@@ -128,33 +128,33 @@ npm run dev
 ```
 LanguageLearning/
 ├── app/                     # FastAPI Backend
-�?  ├── api/                # REST API endpoints
-�?  �?  ├── words.py        # Translation & search system
-�?  �?  ├── chat.py         # AI chat with quick tips
-�?  �?  ├── auth.py         # JWT authentication
-�?  �?  ├── images.py       # DALL-E integration
-�?  �?  └── feedback.py     # User feedback system
-�?  ├── services/           # Core business logic
-�?  �?  ├── openai_service.py      # AI integration hub
-�?  �?  ├── vocabulary_service.py  # Word management
-�?  �?  └── enhanced_search_service.py # Multi-language search
-�?  ├── models/             # SQLAlchemy database models
-�?  └── core/               # Configuration & security
+�?  ├── api/                # REST API endpoints
+�?  �?  ├── words.py        # Translation & search system
+�?  �?  ├── chat.py         # AI chat with quick tips
+�?  �?  ├── auth.py         # JWT authentication
+�?  �?  ├── images.py       # DALL-E integration
+�?  �?  └── feedback.py     # User feedback system
+�?  ├── services/           # Core business logic
+�?  �?  ├── openai_service.py      # AI integration hub
+�?  �?  ├── vocabulary_service.py  # Word management
+�?  �?  └── enhanced_search_service.py # Multi-language search
+�?  ├── models/             # SQLAlchemy database models
+�?  └── core/               # Configuration & security
 ├── frontend/               # Vue 3 TypeScript Frontend
-�?  ├── src/
-�?  �?  ├── views/          # Main pages (Home, Dashboard, etc.)
-�?  �?  ├── components/     # UI components (WordResult, FeedbackModal)
-�?  �?  ├── stores/         # Pinia state management
-�?  �?  └── composables/    # Reusable Vue logic
+�?  ├── src/
+�?  �?  ├── views/          # Main pages (Home, Dashboard, etc.)
+�?  �?  ├── components/     # UI components (WordResult, FeedbackModal)
+�?  �?  ├── stores/         # Pinia state management
+�?  �?  └── composables/    # Reusable Vue logic
 ├── scripts/                # Production vocabulary tools
-�?  ├── samples/            # Sample data generation scripts
-�?  ├── process_feedback_with_openai.py  # Automated feedback processing
-�?  └── send_email.py       # Email notification system
+�?  ├── samples/            # Sample data generation scripts
+�?  ├── process_feedback_with_openai.py  # Automated feedback processing
+�?  └── send_email.py       # Email notification system
 ├── tests/                  # Comprehensive test suite
 ├── docs/                   # Organized documentation
-�?  ├── deployment/         # Docker, NAS deployment guides
-�?  ├── development/        # Technical guides & debugging
-�?  └── security/           # Security implementation docs
+�?  ├── deployment/         # Docker, NAS deployment guides
+�?  ├── development/        # Technical guides & debugging
+�?  └── security/           # Security implementation docs
 └── data/                   # SQLite database & backups
 ```
 
@@ -303,10 +303,10 @@ npm run test
 ### German Typo Search Fix (Jan 2025)
 **Complete solution for German typo handling in both translate and non-translate modes.**
 
-#### �?What's Fixed
-- **"gehn" �?"gehen"**: Missing letter corrections with learning context
-- **"triken" �?"trinken"**: Wrong letter corrections with semantic awareness  
-- **"konnen" �?"können"**: Missing umlaut corrections
+#### �?What's Fixed
+- **"gehn" �?"gehen"**: Missing letter corrections with learning context
+- **"triken" �?"trinken"**: Wrong letter corrections with semantic awareness  
+- **"konnen" �?"können"**: Missing umlaut corrections
 - **Context-aware suggestions**: No inappropriate matches (e.g., "bist" won't suggest "Biest")
 - **Multi-language preserved**: English/Chinese translation still works perfectly
 
@@ -318,8 +318,8 @@ npm run test
 
 #### 📝 Example Results
 ```json
-// Before: "gehn" �?NOT FOUND
-// After: "gehn" �?FOUND with correction info
+// Before: "gehn" �?NOT FOUND
+// After: "gehn" �?FOUND with correction info
 {
   "found": true,
   "original": "gehen",
@@ -377,4 +377,6 @@ npm run test
 **🎯 Ready to master German?** Deploy with Docker and experience AI-powered language learning!
 
 *Built with ❤️ for German language learners worldwide*
+
+
 

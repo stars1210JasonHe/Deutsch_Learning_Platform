@@ -89,3 +89,6 @@ archive/
 
 # Others
 /MD/CLAUDE.md
+resources/
+scripts/temp_scripts/
+*.pdf
